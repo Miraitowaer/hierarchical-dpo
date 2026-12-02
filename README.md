@@ -1,10 +1,5 @@
 # Hierarchical DPO with Fragment-Level Optimization for Code Translation
 
-Code release for the paper's main method: supervised fine-tuning on
-XLCoST-Instruct, CodeBLEU-based difficulty-aware sampling, online hierarchical
-preference construction, and joint `L_DPO + L_H-DPO` optimization with a
-line-diff token mask.
-
 ![Main framework of the proposed method](figures/main-3.png)
 
 ## Repository Layout
