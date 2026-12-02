@@ -2,8 +2,8 @@
 # Baseline / checkpoint evaluation with vLLM.
 #
 #   bash inference.sh                                     # baseline checkpoint/base, all 6 directions
-#   MODEL_PATH=checkpoint/sft/xxx bash inference.sh        # LoRA adapter dir is detected automatically
-#   MODEL_PATH=checkpoint/base LORA_PATH=checkpoint/sft/xxx bash inference.sh
+#   MODEL_PATH=checkpoint/sft/Deepseek-coder-6.7b-instruct-code-lora bash inference.sh
+#   MODEL_PATH=checkpoint/base LORA_PATH=checkpoint/sft/Deepseek-coder-6.7b-instruct-code-lora bash inference.sh
 #   DATA_FILES="transcoder_python-cpp.json" bash inference.sh
 #   LIMIT=8 bash inference.sh                              # quick smoke test
 #   GPU=1 GPU_UTIL=0.45 bash inference.sh                  # share a GPU with a running job

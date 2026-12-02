@@ -105,7 +105,8 @@ class ScriptArguments:
     context_k: int = field(
         default=0,
         metadata={
-            "help": "Diff-mask context tokens on each side; 0 matches the paper."
+            "help": "Diff-mask context tokens on each side; 0 uses only the "
+            "changed lines."
         },
     )
     mask_length_norm: bool = field(
@@ -114,7 +115,7 @@ class ScriptArguments:
     )
     include_gt: bool = field(
         default=True,
-        metadata={"help": "Always retain the ground-truth Correct anchor (RQ4)."},
+        metadata={"help": "Always retain the ground-truth Correct anchor."},
     )
     use_hierarchical_pairs: bool = field(
         default=True,
@@ -156,7 +157,7 @@ class CodeExecutor:
         self.memory_limit_mb = memory_limit_mb
 
     def _limited(self, command: list[str]) -> list[str]:
-        """Apply the paper's soft 2 GB virtual-memory cap to one program."""
+        """Apply a soft 2 GB virtual-memory cap to one program."""
         if self.memory_limit_mb <= 0:
             return command
         limit_kb = self.memory_limit_mb * 1024
@@ -182,9 +183,9 @@ class CodeExecutor:
         if not code:
             return False, ""
 
-        # The paper gives each program a single 120 s budget that covers both
-        # compilation and execution.  ``compile_timeout`` caps the compile
-        # phase inside that shared deadline; it does not add to it.
+        # Each program gets a single 120 s budget covering both compilation
+        # and execution. ``compile_timeout`` caps the compile phase inside
+        # that shared deadline; it does not add to it.
         deadline = time.monotonic() + max(1.0, float(self.execution_timeout))
 
         def run_with_budget(command: list[str], timeout: float, **kwargs):
@@ -1095,19 +1096,21 @@ def main() -> None:
                         optimizer.step()
                         optimizer.zero_grad()
                 else:
-                    dummy = tokenizer(
+                    # Keep optimizer steps in sync when a batch yields no
+                    # preference pairs.
+                    warmup_input = tokenizer(
                         instructions[0],
                         return_tensors="pt",
                         add_special_tokens=False,
                     ).input_ids.to(accelerator.device)
-                    dummy = dummy[:, : min(10, dummy.shape[1])]
-                    if dummy.shape[1] == 0:
-                        dummy = torch.tensor(
+                    warmup_input = warmup_input[:, : min(10, warmup_input.shape[1])]
+                    if warmup_input.shape[1] == 0:
+                        warmup_input = torch.tensor(
                             [[tokenizer.eos_token_id]], device=accelerator.device
                         )
                     with accelerator.accumulate(model):
-                        dummy_loss = model(input_ids=dummy).logits.mean() * 0.0
-                        accelerator.backward(dummy_loss)
+                        warmup_loss = model(input_ids=warmup_input).logits.mean() * 0.0
+                        accelerator.backward(warmup_loss)
                         optimizer.step()
                         optimizer.zero_grad()
                     loss = torch.tensor(0.0)

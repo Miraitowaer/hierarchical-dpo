@@ -104,7 +104,7 @@ def compute_local_codebleu(
     dataflow_score = dataflow_match.corpus_dataflow_match(
         references, hypotheses, parser_language
     )
-    # Paper Eq. 2: alpha=0.1, beta=0.1, gamma=0.4, delta=0.4.
+    # CodeBLEU component weights: alpha=0.1, beta=0.1, gamma=0.4, delta=0.4.
     weights = (0.1, 0.1, 0.4, 0.4)
 
     scores = (ngram_score, weighted_ngram_score, syntax_score, dataflow_score)

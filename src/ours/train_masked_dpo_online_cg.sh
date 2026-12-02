@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Online hierarchical DPO with diff-mask for the Ours pipeline.
+# Online hierarchical DPO with diff-mask for the main pipeline.
 #
-# Defaults used for the paper experiments:
+# Default training configuration:
 #   max_pairs=4, num_generations=4, max_new_tokens=768, beta=0.2,
 #   effective batch 256 (1 x 32 x 8 on eight GPUs), lr=5e-7, epochs=3,
 #   context_k=0, GT anchors on, hierarchical pairs on, diff-mask on, FP16

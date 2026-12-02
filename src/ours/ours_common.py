@@ -1,4 +1,4 @@
-"""Shared prompt, code and language helpers for the Ours pipeline."""
+"""Shared prompt, code and language helpers for the main pipeline."""
 
 from __future__ import annotations
 

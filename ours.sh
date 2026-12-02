@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# One-click launcher for the Ours pipeline:
-#   difficulty-aware sampling (RQ1) -> online hierarchical DPO + diff-mask.
+# One-click launcher for the main pipeline:
+#   difficulty-aware sampling -> online hierarchical DPO + diff-mask.
 #
 #   bash ours.sh                       # prepare -> evaluate -> sample -> train
 #   STAGE=data bash ours.sh            # only build the DPO training data
@@ -314,7 +314,7 @@ esac
 
 echo
 echo "============================================================"
-echo "Ours pipeline stage '$STAGE' finished"
+echo "Main pipeline stage '$STAGE' finished"
 echo "  SFT model    : $SFT_MODEL"
 echo "  scores       : $EVAL_DIR/merged_results.jsonl"
 echo "  sampled data : $SAMPLED_DATA"

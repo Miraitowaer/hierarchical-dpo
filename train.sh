@@ -42,8 +42,8 @@ if [ "$USE_LORA" = "1" ]; then
              --merge_lora_on_save "$MERGE_LORA_ON_SAVE")
   OUTPUT_SUFFIX="-lora"
 else
-  # With the paper's 8x96GB setup, ZeRO-2 shards the Adam state across GPUs and
-  # fits without CPU offload.  Smaller allocations fall back to ZeRO-2 offload.
+  # On 8x96GB GPUs, ZeRO-2 shards the Adam state across devices and fits
+  # without CPU offload. Smaller allocations fall back to ZeRO-2 offload.
   DS_CONFIG="${DS_CONFIG:-auto}"
   PER_DEVICE_TRAIN_BATCH_SIZE="${PER_DEVICE_TRAIN_BATCH_SIZE:-1}"
   PER_DEVICE_EVAL_BATCH_SIZE="${PER_DEVICE_EVAL_BATCH_SIZE:-1}"

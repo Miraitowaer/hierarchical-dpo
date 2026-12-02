@@ -8,19 +8,11 @@ from pathlib import Path
 def generate_batch(examples, tokenizer, llm, model: str, max_new_tokens: int = 2048,
                    lora_request=None):
     stop = None
-    # if 'deepseek-coder' in model:
-    #     prompts = [
-    #         tokenizer.apply_chat_template([{'role': 'user', 'content': ex['instruction'] + '\n' + ex['input'] }], tokenize=False, add_generation_prompt=True)
-    #         for ex in examples
-    #     ]
-    # else:
-    #     raise NotImplementedError()
     prompts = [
         tokenizer.apply_chat_template([{'role': 'user', 'content': ex['instruction'] + '\n' + ex['input'] }], tokenize=False, add_generation_prompt=True)
         for ex in examples
     ]
 
-    # Create a sampling params object.
     sampling_params = SamplingParams(
         temperature=0.0,
         top_p=1.0,
@@ -60,14 +52,13 @@ def generate_main(data_path: str, model_name_or_path: str, saved_path: str, cot:
     if lora_path and not Path(model_name_or_path, "tokenizer_config.json").exists():
         tokenizer_source = lora_path
     tokenizer = AutoTokenizer.from_pretrained(tokenizer_source, trust_remote_code=True)
-    print("load tokenizer {} from {} over.".format(tokenizer.__class__, model_name_or_path))
+    print("Loaded tokenizer from {}.".format(tokenizer_source))
 
     lora_request = None
     if lora_path:
         lora_request = LoRARequest("sft", 1, lora_path)
         print("lora adapter: {}".format(lora_path))
 
-    # Create an LLM.
     llm = LLM(
         model=model_name_or_path,
         pipeline_parallel_size=1,
@@ -87,18 +78,16 @@ def generate_main(data_path: str, model_name_or_path: str, saved_path: str, cot:
         examples, tokenizer, llm, model_name_or_path, MAX_NEW_TOKENS,
         lora_request=lora_request,
     )
-    print("Generate all over!!!")
+    print("Generation complete.")
     with open(saved_path, 'w', encoding='utf-8') as fw:
         json.dump(generated_examples, fw, indent=4)
-        # for ex in generated_examples:
-        #     fw.write(json.dumps(ex) + '\n')
         print("Save {} processed examples into {} over!".format(len(generated_examples), saved_path))
 
 if __name__ == '__main__':
     import argparse
 
     parser = argparse.ArgumentParser()
-    parser.add_argument('--data_path', type=str, default=Path(__file__).parent.joinpath(f"data/intput.json").as_posix())
+    parser.add_argument('--data_path', type=str, default=Path(__file__).parent.joinpath("data/input.json").as_posix())
     parser.add_argument('--model_name_or_path', type=str, default='deepseek-ai/deepseek-coder-7b-instruct')
     parser.add_argument('--saved_path', type=str, default=f'output/output.json')
     parser.add_argument('--cot', action='store_true', default=False)
