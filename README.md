@@ -1,4 +1,4 @@
-# Hierarchical DPO with Diff-Mask for Cross-Lingual Code Translation
+# Hierarchical DPO with Fragment-Level Optimization for Code Translation
 
 Code release for the paper's main method: supervised fine-tuning on
 XLCoST-Instruct, CodeBLEU-based difficulty-aware sampling, online hierarchical
@@ -6,9 +6,6 @@ preference construction, and joint `L_DPO + L_H-DPO` optimization with a
 line-diff token mask.
 
 ![Main framework of the proposed method](figures/main-3.png)
-
-The PDF version of the framework figure is available at
-[figures/main-3.pdf](figures/main-3.pdf).
 
 ## Repository Layout
 
