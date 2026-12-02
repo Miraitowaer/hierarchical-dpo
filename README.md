@@ -58,8 +58,7 @@ line-diff token mask.
 - `requirements.txt`: Python dependencies for the released code.
 
 The `checkpoint/`, `data/`, and `outputs/` directories are placeholders for
-local model checkpoints, datasets, and run artifacts. Their contents are
-intentionally not tracked in this repository.
+local model checkpoints, datasets, and run artifacts.
 
 ## Data and Reports
 
