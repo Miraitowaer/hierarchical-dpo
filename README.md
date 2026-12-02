@@ -5,6 +5,11 @@ XLCoST-Instruct, CodeBLEU-based difficulty-aware sampling, online hierarchical
 preference construction, and joint `L_DPO + L_H-DPO` optimization with a
 line-diff token mask.
 
+![Main framework of the proposed method](figures/main-3.png)
+
+The PDF version of the framework figure is available at
+[figures/main-3.pdf](figures/main-3.pdf).
+
 ## Repository Layout
 
 ```text
@@ -15,6 +20,9 @@ line-diff token mask.
 |-- ours.sh
 |-- inference.sh
 |-- evaluation.sh
+|-- figures/
+|   |-- main-3.pdf
+|   `-- main-3.png
 |-- checkpoint/
 |   `-- .gitkeep
 |-- data/
@@ -55,6 +63,8 @@ line-diff token mask.
   stage.
 - `evaluation/vllm_inference.py`: greedy vLLM inference.
 - `evaluation/vllm_inference.sh`: shell wrapper for inference.
+- `figures/main-3.png`: main framework figure displayed above.
+- `figures/main-3.pdf`: PDF version of the framework figure.
 - `requirements.txt`: Python dependencies for the released code.
 
 The `checkpoint/`, `data/`, and `outputs/` directories are placeholders for
